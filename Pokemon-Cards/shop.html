@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>CARDS!</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+    integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="Images/pokeball.png">
+</head>
+
+<body class="shop">
+  <header>
+    <nav class="title">
+      <h1><a href="#"><img src="Images/pokeball.png" alt="Pokémon Ball" width="50px"></a>Pokémon Card Collection</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cards.html">Explore</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a>
+          <ul>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="shop.html">Other</a></li>
+          </ul>
+        </li>
+        <li><a href="CYO.html">Create Your Own</a></li>
+        <li><a href="shop.html" class="money">$0</a></li>
+      </ul>
+    </nav>
+    <div class="searchBar">
+      <a class="active" href="shop.html">All</a>
+      <a href="cards.html">Cards</a>
+      <a href="games.html">Games</a>
+      <input type="text" placeholder="Search..">
+    </div>
+  </header>
+
+  <main>
+      <div class="card" id="Pikachu">
+
+        <div class="char-name">
+          <div class="evolution">Basic</div>
+          <div class="name"> Pikachu </div>
+          <div class="HP"> 60 HP</div>
+          <div><img src="Images/elecType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/pikachu.png" alt="Pikachu">
+
+        </div>
+
+        <div class="meta"> NO. 025 Mouse Pokémon. Length: 1'4”,Weight: 13 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Charge</p>
+              <p>0</p>
+            </div>
+            <p class="stat">Search your deck for 2 energy cards and attach them to this Pokémon. Then shuffle the deck.
+            </p>
+
+            <div class="move2">
+              <p class="char-move">Thunder Bolt</p>
+              <p>70</p>
+            </div>
+            <p class="stat">Discard All energy cards from this Pokémon.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Pikachu')">$20</button>
+      </div>
+
+      <div class="card" id="Gengar">
+
+        <div class="char-name">
+          <div class="evolution">Stage 2</div>
+          <div class="name"> Gengar </div>
+          <div class=HP> 130 HP</div>
+          <div><img src="Images/psycType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/gengar.png" alt="Gengar">
+
+        </div>
+
+        <div class="meta"> NO. 094 Shadow Pokémon. Length: 4'11”,Weight: 89 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Sinister Fog</p>
+              <p>10</p>
+            </div>
+            <p class="stat">Your opponent's active Pokémon is now Poisoned. Put 1 damage counter on each of your
+              opponenet's Benched Pokémon.</p>
+
+            <div class="move2">
+              <p class="char-move">Phantom Gate</p>
+              <p>0</p>
+            </div>
+            <p class="stat">Use one of you opponenet's Pokémon's attack and use it as this attack</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Gengar')">$20</button>
+      </div>
+
+      <div class="card" id="Pancham">
+
+        <div class="char-name">
+          <div class="evolution">Basic</div>
+          <div class="name"> Pancham </div>
+          <div class="HP"> 70 HP</div>
+          <div><img src="Images/combatType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/pancham.png" alt="Pancham">
+
+        </div>
+
+        <div class="meta"> NO. 674 Playful Pokémon. Length: 2'0”,Weight: 17 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Karate Chop</p>
+              <p>60</p>
+            </div>
+            <p class="stat">This attack does 10 less damage for each damage counter on this Pokémon.</p>
+
+            <div class="move2">
+              <p class="char-move">Pompous Punch</p>
+              <p>20</p>
+            </div>
+            <p class="stat">Discard a random card from your opponent's hand.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Pancham')">$20</button>
+      </div>
+
+      <div class="card" id="Leafeon">
+
+        <div class="char-name">
+          <div class="evolution">Stage 1</div>
+          <div class="name"> Leafeon </div>
+          <div class="HP"> 90 HP</div>
+          <div><img src="Images/leafType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/leafeon.png" alt="Leafeon">
+
+        </div>
+
+        <div class="meta"> NO. 420 Verdant Pokémon. Length: 3'3”,Weight: 56 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Leaf Blade</p>
+              <p>30+</p>
+            </div>
+            <p class="stat">Flip a coin. If heads, this attack does 30 more damage.</p>
+
+            <div class="move2">
+              <p class="char-move">Energy Assist</p>
+              <p>40</p>
+            </div>
+            <p class="stat">Attach a basic Energy card from your discard pile to 1 of your Benched Pokémon.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Leafeon')">$20</button>
+      </div>
+
+      <div class="card" id="Greninja">
+
+        <div class="char-name">
+          <div class="evolution">Stage 2</div>
+          <div class="name"> Greninja </div>
+          <div class="HP"> 130 HP</div>
+          <div><img src="Images/waterType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/greninja.png" alt="Greninja">
+
+        </div>
+
+        <div class="meta"> NO. 658 Ninja Pokémon. Length: 4'11”,Weight: 88 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Dancing Shuriken</p>
+              <p>0</p>
+            </div>
+            <p class="stat">Flip 3 coins. This attack does 20 damage times the number of heads to 1 of your opponent's
+              Pokémon</p>
+
+            <div class="move2">
+              <p class="char-move">Mist Slash</p>
+              <p>50</p>
+            </div>
+            <p class="stat">This attack's damage isn't affected by Weakness, Resistance, or any other effects on your
+              opponenet's Active Pokémon.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Greninja')">$20</button>
+      </div>
+
+      <div class="card" id="Charizard">
+
+        <div class="char-name">
+          <div class="evolution">Stage 2</div>
+          <div class="name"> Charizard </div>
+          <div class="HP"> 120 HP</div>
+          <div><img src="Images/fireType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/charizard.png" alt="Charizard">
+
+        </div>
+
+        <div class="meta"> NO. 006 Flame Pokémon. Length: 5'7”,Weight: 200 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Claw Splash</p>
+              <p>60</p>
+            </div>
+            <p class="stat"> </p>
+
+            <div class="move2">
+              <p class="char-move">Fire Spin</p>
+              <p>100</p>
+            </div>
+            <p class="stat"> Discard 2 Energy cards attached to Charizard in order to use this attack.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Charizard')">$20</button>
+      </div>
+
+      <div class="card" id="Snorlax">
+
+        <div class="char-name">
+          <div class="evolution">Stage 1</div>
+          <div class="name"> Snorlax </div>
+          <div class="HP"> 130 HP</div>
+          <div><img src="Images/normalType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/snorlax.png" alt="Snorlax">
+
+        </div>
+
+        <div class="meta"> NO. 143 Sleeping Pokémon. Length: 6'11”,Weight: 1014 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Collapse</p>
+              <p>130</p>
+            </div>
+            <p class="stat"> This Pokémon is now Asleep.</p>
+
+            <div class="move2">
+              <p class="char-move">Rolling Tackle</p>
+              <p>80</p>
+            </div>
+            <p class="stat"> </p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Snorlax')">$20</button>
+      </div>
+
+      <div class="card" id="Dragonite">
+
+        <div class="char-name">
+          <div class="evolution">Stage 2</div>
+          <div class="name"> Dragonite </div>
+          <div class="HP"> 160 HP</div>
+          <div><img src="Images/normalType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/dragonite.png" alt="Dragonite">
+
+        </div>
+
+        <div class="meta"> NO. 149 Dragon Pokémon. Length: 7'3”,Weight: 463 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Mach Press</p>
+              <p>80</p>
+            </div>
+            <p class="stat"> Flip 2 coins. If both of them are heads, your opponent's Active Pokémon is now Paralyzed.
+            </p>
+
+            <div class="move2">
+              <p class="char-move">Giant Tail</p>
+              <p>110</p>
+            </div>
+            <p class="stat"> Flip a coin. If tails, this attack does nothing.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Dragonite')">$20</button>
+      </div>
+
+      <div class="card" id="Steelix">
+
+        <div class="char-name">
+          <div class="evolution">Stage 1</div>
+          <div class="name"> Steelix </div>
+          <div class="HP"> 110 HP</div>
+          <div><img src="Images/normalType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/steelix.png" alt="Steelix">
+
+        </div>
+
+        <div class="meta"> NO. 208 Iron Snake Pokémon. Length: 30'2”,Weight: 882 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Powerful Rage</p>
+              <p>20x</p>
+            </div>
+            <p class="stat"> This Attack does 20 damage for each damage counter on this Pokémon.</p>
+
+            <div class="move2">
+              <p class="char-move">Wild Rage</p>
+              <p>80+</p>
+            </div>
+            <p class="stat"> You may do 30 more damage. If you do, this Pokémon does 20 damage to itself.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Steelix')">$20</button>
+      </div>
+
+      <div class="card" id="Krookodile">
+
+        <div class="char-name">
+          <div class="evolution">Stage 2</div>
+          <div class="name"> Krookodile </div>
+          <div class="HP"> 180 HP</div>
+          <div><img src="Images/darkType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/krookodile.png" alt="Krookodile">
+
+        </div>
+
+        <div class="meta"> NO. 553 Intimidation Pokémon. Length: 4'11”,Weight: 212 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Second Bite</p>
+              <p>40+</p>
+            </div>
+            <p class="stat"> This Attack does 10 more damage for each damage counter on your opponenet's Active Pokémon.
+            </p>
+
+            <div class="move2">
+              <p class="char-move">Knock Back</p>
+              <p>80</p>
+            </div>
+            <p class="stat"> Your opponenent switches his or her Active Pokémon with 1 of his or her Benched Pokémon.
+            </p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Krookodile')">$20</button>
+      </div>
+
+      <div class="card" id="Xerneas">
+
+        <div class="char-name">
+          <div class="evolution">Basic</div>
+          <div class="name"> Xerneas </div>
+          <div class="HP"> 170 HP</div>
+          <div><img src="Images/fairyType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/xerneas.png" alt="Xerneas">
+
+        </div>
+
+        <div class="meta"> NO. 716 Life Pokémon. Length: 9'10”,Weight: 474 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Lead</p>
+              <p>0</p>
+            </div>
+            <p class="stat"> Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle
+              your deck.</p>
+
+            <div class="move2">
+              <p class="char-move">Bright Horns</p>
+              <p>130</p>
+            </div>
+            <p class="stat"> This Pokémon can't use Bright Horns during your next turn.</p>
+          </div>
+        </div>
+        <button class="costBtn" onclick="purchase('Xerneas')">$20</button>
+      </div>
+
+      <div class="card" id="Crewmate">
+
+        <div class="char-name">
+          <div class="evolution">Basic</div>
+          <div class="name"> Crewmate </div>
+          <div class="HP"> 80 HP</div>
+          <div><img src="Images/normalType.png" alt="Type" class="type" /> </div>
+        </div>
+        <div class="char-img">
+          <img src="Images/among.png" alt="Crewmate">
+
+        </div>
+
+        <div class="meta"> NO. 1000 Sus Pokémon. Length: 3'4”,Weight: 69 lbs. </div>
+
+        <div class="container">
+
+          <div class="char-stats">
+            <div class="move1">
+              <p class="char-move">Sus</p>
+              <p>50</p>
+            </div>
+            <p class="stat"> Any of of your opponent's Benched Pokémon is now Paralyzed.</p>
+
+            <div class="move2">
+              <p class="char-move">Fix Task</p>
+              <p>130-</p>
+            </div>
+            <p class="stat"> Flip 3 coin. For each tails, This Attack does 20 less damage.</p>
+          </div>
+        </div>
+        <button class="costBtn">SOLD OUT</button>
+      </div>
+    
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>

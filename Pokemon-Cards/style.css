@@ -1,0 +1,510 @@
+/*Creating the Cards and making them look Good*/
+*{
+  box-sizing: border-box;
+}
+
+body{
+  background: #f98080;
+}
+
+/*Header Color Fade Animation*/
+.title{
+  background: red;
+  color: white;
+  animation: pulse 5s infinite;
+  animation-direction: alternate;
+}
+@keyframes pulse {
+  0% {
+    background-color: red;
+  }
+  50% {
+    background-color: black;
+  }
+  100% {
+    background-color: red;
+  }
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav ul{
+  float: none;
+  display: block;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+nav *{
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 0px;
+  padding: 0px;
+}
+nav h1 {
+  display:flex;
+  align-items: center;
+}
+nav a{
+  padding: 1em;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+nav a:hover{
+  background: #1ccef2;
+}
+
+nav li > ul{display:none;}
+
+nav li:hover > ul{
+  display:block;
+  position: absolute;
+  background: #1ccef2;
+}
+/*What is this, Nakul?*/
+i {
+  padding: 1em;
+}
+
+/*--------------------*/
+/*Home Page Formatting*/
+/*--------------------*/
+
+.blog{
+  display: grid;
+  grid-auto-flow: row;
+  place-items: space-around;
+  grid-template-columns: 50% 25% 25%;
+  justify-items: center;
+  text-align: center;
+  
+  padding: 1rem;
+  animation: rainbow 5s infinite;
+  animation-direction: alternate;
+  background: linear-gradient(to right, red, purple);
+  position: relative;
+  top: 30px;
+  left: 590px;
+  width: 700px;
+  height: 400px;
+}
+.blogBG{
+  display: grid;
+  grid-auto-flow: row;
+  place-items: space-around;
+  grid-template-columns: 50% 25% 25%;
+  justify-items: center;
+  text-align: center;
+  
+  background: #222222;
+  padding: 2rem;
+
+  position: absolute;
+  top: 2%;
+  left: 8px;
+  width: 685px;
+  height: 385px;
+}
+
+.bg1{
+  border: 2px solid black;
+  object-fit: cover;
+  position: relative;
+  left: 0px;
+  top: -20px;
+  width: 350px;
+  height: 360px;
+}
+.bg2{
+  border: 2px solid black;
+  position: relative;
+  object-fit: cover;
+  left: 105px;
+  top: -20px;
+  width: 300px;
+  height: 170px;
+}
+.bg3{
+  border: 2px solid black;
+  object-fit: cover;
+  position: relative;
+  left: -50px;
+  top: 170px;
+  width: 300px;
+  height: 170px; 
+}
+
+@keyframes rainbow{
+  0%{background: linear-gradient(to right, red, orange);}
+  12.5%{background: linear-gradient(to right, orange, yellow);}
+  25%{background: linear-gradient(to right, yellow, lime);}
+  37.5%{background: linear-gradient(to right, lime, green);}
+  50%{background: linear-gradient(to right, green, blue);}
+  62.5%{background: linear-gradient(to right, blue, purple);}
+  75%{background: linear-gradient(to right, purple, violet);}
+  87.5%{background: linear-gradient(to right, violet, hotpink);}
+  100%{background: linear-gradient(to right, hotpink, red);}
+}
+
+.moneyStuff{
+  position: relative;
+  top: 0px;
+}
+.moneyBtn{
+  width: 200px;
+  border-radius: 20px;
+  background: #7ff07f;
+
+  font-size: 30px;
+  cursor: pointer;
+  
+}
+/*----------------*/
+/*Cards Formatting*/
+/*----------------*/
+/*Put all the cards in a Flexbox*/
+body.cards main{
+  display: grid;
+  grid-auto-flow: row;
+  place-items: space-evenly;
+  grid-template-columns: 50% 50%;
+  justify-items: center;
+  row-gap: 100px;
+}
+
+/*Inital Card Properties*/
+.card {
+  font-family: 'Rubik', sans-serif;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.4);
+  transition: 0.3s;
+  width: 450px;
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+  background-image: url('Images/bWhite.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 20px solid #f1d209;
+  text-align: center;
+  padding: 1em;
+  border-radius: 20px;
+}
+
+/*Colors and Background for each Pokémon*/
+#Pikachu.card{
+  background-image: url('Images/bYellow.png');
+}
+
+#Gengar.card{
+  background-image: url('Images/bPurple.png');
+}
+
+#Pancham.card{
+  background-image: url('Images/bOrange.png');
+}
+
+#Leafeon.card{
+  background-image: url('Images/bGreen.png');
+}
+
+#Greninja.card{
+  background-image: url('Images/bBlue.png');
+}
+
+#Charizard.card{
+  background-image: url('Images/bFire.png');
+}
+
+#Snorlax.card{
+  background-image: url('Images/bWhite.png');
+}
+
+#Krookodile.card{
+  background-image: url('Images/bBlack.png');
+  color: white;
+}
+
+#Dragonite.card{
+  background-image: url('Images/bDragon.png');
+  color: white;
+}
+
+#Steelix.card{
+  background-image: url('Images/bMetal.png');
+}
+
+#Xerneas.card{
+  background-image: url('Images/bPink.png');
+}
+
+#Crewmate.card{
+  filter: grayscale(100%);
+}
+
+/*Creates Flexbox for Top*/
+.card .char-name{
+  display: flex;
+  flex-direction: row;
+  line-height: 20px;
+}
+
+/*Properties of Pokémon Stage*/
+.evolution{
+  background: #ece4e4;
+  border: 2px solid black;
+  border-radius: 10px;
+  color: black;
+}
+
+/*Properties of Pokémon Name*/
+.name{
+  width:200px;
+  font-size:25pt;
+  font-weight:bold;
+}
+
+/*Properties of Pokémon Type*/
+.type{
+  width:25px;
+  float:right;
+}
+
+/*Places to the right side(Since there's no justify-self :/ )*/
+.type,.HP{
+  margin-left: auto;
+}
+
+/*Adds Border*/
+.char-img img{
+  width: 380px;
+  border: 5px solid #f0ebeb;
+}
+
+/*Character meta*/
+
+.meta{
+  font-size: 9.5pt;
+  background: #ece4e4;
+  border: 2px solid black;
+  color: black;
+}
+
+
+/*Creates Flexbox for Moves*/
+.move1,.move2{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  line-height: 5px;
+}
+
+/*Font size of the move name*/
+.char-move{
+  font-size: 15pt;
+  font-weight: bold;
+}
+
+/*Alignment of Stats*/
+.stat{
+  text-align: left;
+}
+/* On mouse-over, add a deeper shadow */
+.card:hover {
+  box-shadow: 0 16px 32px 0 rgba(0,0,0,0.6);
+  margin-top: -10px;
+}
+
+/* Add some padding inside the card container */
+.container {
+  padding: 1px 16px;
+}
+
+/*When Screen gets smaller*/
+@media screen and (max-width: 1024px) {
+  body.cards main{
+    grid-template-columns: 100%;
+  }
+  .title{
+    flex-direction: column;
+  }
+}
+
+/*---------------------*/
+/*About Page Formatting*/
+/*---------------------*/
+body.infos main{
+  display: grid;
+  grid-auto-flow: row;
+  place-items: space-evenly;
+  grid-template-columns: 100%;
+  justify-items: center;
+  padding: 100px;
+  text-align: center;
+}
+
+body.infos img.aboutImg{
+  width: 200px;
+  border: 10px solid black;
+}
+
+.list{
+  text-align: left;
+}
+
+/*Make sure it Does not cover whole page*/
+body.infos p{
+  width: 60%;
+}
+
+
+/*---------------------*/
+/*Shop Page Formatting*/
+/*---------------------*/
+
+/* Add a black background color to the top navigation bar */
+.searchBar {
+  overflow: hidden;
+  background-color: #e9e9e9;
+}
+
+/* Style the links inside the navigation bar */
+.searchBar a {
+  float: left;
+  display: block;
+  color: black;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+/* Change the color of links on hover */
+.searchBar a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* Style the "active" element to highlight the current page */
+.searchBar a.active {
+  background-color: #2196F3;
+  color: white;
+}
+
+/* Style the search box inside the navigation bar */
+.searchBar input[type=text] {
+  float: right;
+  padding: 6px;
+  border: none;
+  margin-top: 8px;
+  margin-right: 16px;
+  font-size: 17px;
+}
+
+/*Put all the cards in a Gridbox*/
+body.shop main{
+  display: grid;
+  grid-auto-flow: row;
+  place-items: space-evenly;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+  justify-items: center;
+  row-gap: 50px;
+}
+
+body.shop .card{
+  transform: scale(0.5,0.5);  
+}
+
+.costBtn{
+  position: relative;
+  content: "$20";
+  top: 150px;
+  left: 80px;
+  display: block;
+  width: 200px;
+  
+  background: #44ca44;
+  border-radius: 10px;
+  font-size: 50px;
+}
+
+/* When the screen is less than 600px wide, stack the links and the search field vertically instead of horizontally */
+@media screen and (max-width: 1100px) {
+  body.shop main{
+    grid-template-columns: 33% 33% 33%;
+  }
+  .title{
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .searchBar a, .searchBar input[type=text] {
+    float: none;
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    padding: 14px;
+  }
+  .searchBar input[type=text] {
+    border: 5px solid #ccc;
+  }
+  body.shop main{
+    grid-template-columns: 100%;
+  }
+  body.shop .card{
+    transform: scale(0.8,0.8);  
+  }
+}
+/*---------------------*/
+/*CYO Page Formatting*/
+/*---------------------*/
+
+body.customCard main{
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: 100%;
+  justify-items: center;
+  padding: 50px;
+  text-align: center;
+}
+
+#Custom{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main div.statBox{
+  background: #f2b0b7;
+  display: block;
+  border: 5px solid #000000;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.statBox > * {
+  margin:10px;
+  min-height: 4rem;
+  text-align:left;
+}
+.statBox > * > * {
+  margin: 5px;
+}
+
+#pokeImage{
+  width: 380px; 
+  height: 255px;
+  object-fit: cover;
+  /*If contain: Doesn't fill. If cover: Doesn't show all. If fill: Gets streched*/
+}
+
+

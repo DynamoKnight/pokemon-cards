@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>CARDS!</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+    integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="Images/pokeball.png">
+</head>
+
+<body class="customCard">
+  <header>
+    <nav class="title">
+      <h1><a href="#"><img src="Images/pokeball.png" alt="Pokémon Ball" width="50px"></a>Pokémon Card Collection</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href ="cards.html">Explore</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a>
+          <ul>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="shop.html">Other</a></li>
+          </ul>
+        </li>
+        <li><a href="CYO.html">Create Your Own</a></li>
+        <li><a href="shop.html" class="money">$0</a></li>
+      </ul>
+    </nav>
+    </nav>
+
+  </header>
+  &nbsp;
+  <input type="button" value="Print" onclick="printDiv()">
+  
+  <div class="card" id="Custom">
+
+    <div class="char-name">
+      <div class="evolution" id = "pokeEvo"> Stage</div>
+      <div class="name" id = "pokeName"> Name</div>
+      <div class="HP" id = "pokeHP"> 0 HP</div>
+      <div><img id = "pokeType" src="Images/normalType.png" alt="Type" class="type" /> </div>
+    </div>
+    <div class="char-img">
+      <img id = "pokeImage" src="Images/person.png" alt="Image" accept="image/*">
+
+    </div>
+
+    <div class="meta" id = "pokeMeta"> NO. 000 Something Pokémon. Length: 0'0”,Weight: 0 lbs. </div>
+
+    <div class="container">
+
+      <div class="char-stats">
+        <div class="move1">
+          <p class="char-move" id = "pokeMove1">Move 1</p>
+          <p id = "pokeDam1">0</p>
+        </div>
+        <p class="stat" id = "pokeDesc1">Description</p>
+
+        <div class="move2">
+          <p class="char-move" id = "pokeMove2">Move 2</p>
+          <p id = "pokeDam2">0</p>
+        </div>
+        <p class="stat" id = "pokeDesc2">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    &nbsp;
+    <div class="statBox">
+
+      <div>
+        <label for="stage">Stage:</label>
+        <select onChange = "loadStage(event)" id="CustomStage">
+          <option value="basic">Basic</option>
+          <option value="stage1">Stage 1</option>
+          <option value="stage2">Stage 2</option>
+        </select>
+
+        <label> Name: </label>
+        <input type="text" name="Name" size="15" onChange = "loadName(event)" id = "CustomName"/>
+        <label> Health Points: </label>
+        <input type="number" name="HP" size="5" onChange = "loadHP(event)" id = "CustomHP"/>
+
+        <label for="type">Type:</label>
+        <select onChange = "loadType(event)" id = "CustomType">
+          <option value="type0">Normal</option>
+          <option value="type1">Fire</option>
+          <option value="type2">Water</option>
+          <option value="type3">Grass</option>
+          <option value="type4">Psychic</option>
+          <option value="type5">Electric</option>
+          <option value="type6">Combat</option>
+          <option value="type7">Steel</option>
+          <option value="type8">Dragon</option>
+          <option value="type9">Dark</option>
+          <option value="type10">Fairy</option>
+        </select>
+      </div>
+
+      <div> <label> Image Link: </label>
+        <input type="file" name="imgFile" onChange = "loadFile(event)"/>
+
+        <label> Meta: </label>
+        <input type="text" name="metadata" placeholder = "NO. ### Category Pokémon. Length: #'#”, Weight: # lbs" size = "50" onChange = "loadMeta(event)" id = "CustomMeta"/>
+      </div>
+
+      <div> <label> Move One: </label>
+        <input type="text" name="move" size="15" onChange = "loadMove1(event)" id = "CustomMove1"/>
+
+        <label> Damage: </label>
+        <input type="number" name="damage" onChange = "loadDam1(event)" id = "CustomDam1"/>
+
+        <label> Description: </label>
+        <input type="text" name="description" size="50" onChange = "loadDesc1(event)" id = "CustomDesc1"/>
+      </div>
+
+      <div> <label> Move Two: </label>
+        <input type="text" name="move" size="15" onChange = "loadMove2(event)" id = "CustomMove2"/>
+
+        <label> Damage: </label>
+        <input type="number" name="damage" onChange = "loadDam2(event)" id = "CustomDam2"/>
+
+        <label> Description: </label>
+        <input type="text" name="description" size="50" onChange = "loadDesc2(event)" id = "CustomDesc2"/>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
