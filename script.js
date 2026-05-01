@@ -68,34 +68,44 @@ var loadDesc2 = function(event) {
   document.getElementById("pokeDesc2").innerHTML = desc2;
 };
 
-function cloud(){
-  
-  if(document.cookie == "" || document.cookie == null ){ //When nothing is stored in the cookie
-    document.cookie = 0;
+function cloud() {
+  // Check if currency exists, if not, set it to 0
+  if (localStorage.getItem("currency") === null) {
+    localStorage.setItem("currency", 0);
   }
- 
-    document.getElementsByClassName("money")[0].innerHTML = "$" + document.cookie;
   
+  var currentMoney = localStorage.getItem("currency");
+  document.getElementsByClassName("money")[0].innerHTML = "$" + currentMoney;
 }
 cloud();
 var currency; //globalized
-function moneyMaker(){
-  //alert(sessionStorage.getItem("currency"));
-  currency = parseInt(document.cookie);
-  currency += 1;
-  document.cookie = currency;
-  document.getElementsByClassName("money")[0].innerHTML = "$" + currency;
+function moneyMaker() {
+  // Get the value and ensure it's a number (default to 0 if null)
+  let currency = parseInt(localStorage.getItem("currency")) || 0;
   
+  currency += 1;
+  
+  // Save it back
+  localStorage.setItem("currency", currency);
+  
+  // Update the UI
+  document.getElementsByClassName("money")[0].innerHTML = "$" + currency;
 }
 
-function purchase(cardId){
-  
-  if (document.cookie >= 20){
-    document.cookie -= 20; //Money is used
+function purchase(cardId) {
+  let currency = parseInt(localStorage.getItem("currency")) || 0;
+
+  if (currency >= 20) {
+    currency -= 20;
+    localStorage.setItem("currency", currency); // Save the new balance
+    
     var slctCard = document.getElementById(cardId);
-    slctCard.style.filter = "grayscale(100%)"; //Div element that was clicked
-    document.getElementsByClassName("money")[0].innerHTML = "$" + document.cookie;
-    document.getElementsByClassName("costBtn")[0].removeAttribute("onclick"); //Should not be able to purchase
+    slctCard.style.filter = "grayscale(100%)";
+    
+    document.getElementsByClassName("money")[0].innerHTML = "$" + currency;
+    document.getElementsByClassName("costBtn")[0].removeAttribute("onclick");
+  } else {
+    alert("Not enough money!");
   }
 }
 
